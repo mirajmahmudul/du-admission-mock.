@@ -41,6 +41,14 @@ button{border:0;border-radius:10px;padding:12px 18px;font-size:15px;font-weight:
 #reset{background:#e8ecf4;color:#273248}
 button:disabled{opacity:.6;cursor:not-allowed}
 #result{display:none}
+#showAnswers{display:none;background:#16834a;color:#fff}
+#answerReview{display:none;margin-top:16px}
+.review-item{border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0;background:#fff}
+.review-item.good{border-left:5px solid var(--green)}
+.review-item.bad{border-left:5px solid var(--danger)}
+.review-item .correct-answer{color:var(--green);font-weight:750}
+.review-item .your-answer{font-weight:650}
+.review-item .status{font-size:13px;color:var(--muted);margin-top:5px}
 .result-score{font-size:34px;font-weight:850}
 .result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .result-grid div{background:#f5f7fb;padding:12px;border-radius:10px}
@@ -94,6 +102,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     </div>
     <p id="breakdown"></p>
     <p class="notice">নম্বর = সঠিক উত্তর − (ভুল উত্তর × ০.২৫)।</p>
+    <button type="button" id="showAnswers">সব সঠিক উত্তর দেখুন</button>
+    <div id="answerReview"></div>
   </section>
 </main>
 <footer>DU Admission Practice Mock Test · Made for revision</footer>
@@ -149,6 +159,144 @@ gk: [
 ["আন্তর্জাতিক বিচার আদালত (ICJ) কোথায় অবস্থিত?",["জেনেভা","ভিয়েনা","দ্য হেগ","ব্রাসেলস"],2],
 ["পৃথিবীর বৃহত্তম মহাসাগর কোনটি?",["আটলান্টিক","ভারত","প্রশান্ত","আর্কটিক"],2],
 ["সার্ক (SAARC) প্রতিষ্ঠিত হয় কত সালে?",["১৯৮০","১৯৮৫","১৯৯০","১৯৯৫"],1],
+["OIC-এর সদর দপ্তর কোথায়?",["রিয়াদ","জেদ্দা","দুবাই","দোহা"],1],
+["নোবেল পুরস্কার প্রবর্তন করেন কে?",["আলবার্ট আইনস্টাইন","আলফ্রেড নোবেল","আইজ্যাক নিউটন","গ্যালিলিও"],1],
+["পৃথিবীর দীর্ঘতম পর্বতমালা কোনটি?",["হিমালয়","আল্পস","আন্দিজ","রকি"],2],
+["বাংলাদেশের কেন্দ্রীয় ব্যাংক কোনটি?",["সোনালী ব্যাংক","বাংলাদেশ ব্যাংক","জনতা ব্যাংক","রূপালী ব্যাংক"],1],
+["GDP-এর পূর্ণরূপ কী?",["Gross Domestic Product","General Domestic Production","Gross Development Process","General Development Product"],0],
+["চাহিদার সূত্র অনুযায়ী, অন্যান্য অবস্থা অপরিবর্তিত থাকলে পণ্যের দাম বাড়লে চাহিদা কী হয়?",["বৃদ্ধি পায়","হ্রাস পায়","অপরিবর্তিত থাকে","দ্বিগুণ হয়"],1],
+["গণতন্ত্রের মূল ভিত্তি কোনটি?",["সামরিক শাসন","জনগণের সার্বভৌমত্ব","একনায়কতন্ত্র","রাজতন্ত্র"],1],
+["বাংলাদেশে জাতীয় আয়ের হিসাব প্রস্তুতের দায়িত্বপ্রাপ্ত প্রতিষ্ঠান কোনটি?",["বাংলাদেশ ব্যাংক","বাংলাদেশ পরিসংখ্যান ব্যুরো","নির্বাচন কমিশন","পরিকল্পনা কমিশন"],1],
+["কম্পিউটারের মস্তিষ্ক বলা হয় কাকে?",["RAM","ROM","CPU","Hard Disk"],2],
+["World Wide Web (WWW)-এর উদ্ভাবক কে?",["বিল গেটস","টিম বার্নার্স-লি","স্টিভ জবস","চার্লস ব্যাবেজ"],1],
+["বাইনারি সংখ্যা পদ্ধতিতে কোন দুটি অঙ্ক ব্যবহৃত হয়?",["০ ও ১","১ ও ২","০ ও ২","১ ও ৯"],0],
+["বাংলাদেশের একমাত্র প্রবাল দ্বীপ কোনটি?",["সন্দ্বীপ","মহেশখালী","সেন্ট মার্টিন","কুতুবদিয়া"],2],
+["ওজোন স্তর বায়ুমণ্ডলের কোন স্তরে অবস্থিত?",["ট্রপোস্ফিয়ার","স্ট্রাটোস্ফিয়ার","মেসোস্ফিয়ার","থার্মোস্ফিয়ার"],1],
+["মানুষের রক্তের লোহিত কণিকার প্রধান কাজ কী?",["রোগ প্রতিরোধ করা","অক্সিজেন পরিবহন করা","হরমোন তৈরি করা","রক্ত জমাট বাঁধানো"],1],
+["পৃথিবীর বৃহত্তম ম্যানগ্রোভ বন কোনটি?",["আমাজন বন","সুন্দরবন","কঙ্গো বন","ব্ল্যাক ফরেস্ট"],1]
+]
+};
+
+const letters=["A","B","C","D"];
+const form=document.getElementById("quiz");
+let finished=false, remaining=25*60, interval;
+function renderSection(key,id,start){
+ const target=document.getElementById(id);
+ questions[key].forEach((q,i)=>{
+  const n=start+i;
+  const card=document.createElement("section"); card.className="question";
+  const top=document.createElement("div"); top.className="qtop";
+  const num=document.createElement("div"); num.className="qnum"; num.textContent=n;
+  const title=document.createElement("div"); title.className="qtext"; title.textContent=q[0];
+  top.append(num,title); card.append(top);
+  const opts=document.createElement("div"); opts.className="options";
+  q[1].forEach((choice,j)=>{
+   const label=document.createElement("label"); label.className="option";
+   const input=document.createElement("input"); input.type="radio"; input.name="q"+n; input.value=j;
+   input.addEventListener("change",updateProgress);
+   const span=document.createElement("span"); span.textContent=letters[j]+") "+choice;
+   label.append(input,span); opts.append(label);
+  });
+  card.append(opts); target.append(card);
+ });
+}
+renderSection("bangla","bangla",1); renderSection("english","english",16); renderSection("gk","gk",31);
+function updateProgress(){
+ const count=new Set([...form.querySelectorAll('input:checked')].map(x=>x.name)).size;
+ document.getElementById("answered").textContent=`উত্তর দেওয়া হয়েছে: ${count} / 60`;
+ document.getElementById("progressFill").style.width=(count/60*100)+"%";
+}
+function buildAnswerReview(){
+ const review=document.getElementById("answerReview");
+ review.innerHTML="";
+ let n=1;
+ for(const key of ["bangla","english","gk"]){
+  const heading=document.createElement("h3");
+  heading.textContent=key==="bangla"?"বাংলা — উত্তর পর্যালোচনা":key==="english"?"English — Answer Review":"সাধারণ জ্ঞান — উত্তর পর্যালোচনা";
+  review.append(heading);
+  questions[key].forEach(q=>{
+   const selected=form.querySelector(`input[name="q${n}"]:checked`);
+   const chosen=selected?Number(selected.value):null;
+   const isCorrect=chosen===q[2];
+   const card=document.createElement("article");
+   card.className="review-item "+(isCorrect?"good":"bad");
+   const title=document.createElement("div");
+   title.append(document.createTextNode(`প্রশ্ন ${n}. ${q[0]}`));
+   const correct=document.createElement("div");
+   correct.className="correct-answer";
+   correct.textContent=`সঠিক উত্তর: ${letters[q[2]]}) ${q[1][q[2]]}`;
+   const yours=document.createElement("div");
+   yours.className="your-answer";
+   yours.textContent=chosen===null?"তোমার উত্তর: উত্তর দেওয়া হয়নি":`তোমার উত্তর: ${letters[chosen]}) ${q[1][chosen]}`;
+   const status=document.createElement("div");
+   status.className="status";
+   status.textContent=isCorrect?"✓ সঠিক উত্তর":"✗ ভুল উত্তর";
+   card.append(title,correct,yours,status);
+   review.append(card);
+   n++;
+  });
+ }
+ review.style.display="block";
+ document.getElementById("showAnswers").textContent="উত্তরগুলো লুকান";
+ document.getElementById("showAnswers").dataset.open="true";
+}
+function showResult(){
+ if(finished)return; finished=true; clearInterval(interval);
+ let correct=0,wrong=0,blank=0,sectionResults={bangla:[0,0,0],english:[0,0,0],gk:[0,0,0]};
+ let n=1;
+ for(const key of ["bangla","english","gk"]){
+  questions[key].forEach(q=>{
+   const selected=form.querySelector(`input[name="q${n}"]:checked`);
+   if(!selected){blank++;sectionResults[key][2]++}
+   else if(Number(selected.value)===q[2]){correct++;sectionResults[key][0]++}
+   else{wrong++;sectionResults[key][1]++}
+   n++;
+  });
+ }
+ const score=correct-wrong*.25;
+ document.getElementById("score").textContent=score.toFixed(2)+" / 60";
+ document.getElementById("correct").textContent=correct;
+ document.getElementById("wrong").textContent=wrong;
+ document.getElementById("blank").textContent=blank;
+ const names={bangla:"বাংলা",english:"English",gk:"সাধারণ জ্ঞান"};
+ document.getElementById("breakdown").innerHTML=Object.entries(sectionResults).map(([k,v])=>`<strong>${names[k]}:</strong> ${v[0]} সঠিক, ${v[1]} ভুল, ${v[2]} ফাঁকা`).join("<br>");
+ document.getElementById("result").style.display="block";
+ document.getElementById("showAnswers").style.display="inline-block";
+ document.getElementById("result").scrollIntoView({behavior:"smooth"});
+ form.querySelectorAll("input").forEach(x=>x.disabled=true);
+ document.getElementById("submit").disabled=true;
+}
+function tick(){
+ remaining--;
+ const m=String(Math.floor(remaining/60)).padStart(2,"0"),s=String(remaining%60).padStart(2,"0");
+ document.getElementById("timer").textContent=m+":"+s;
+ if(remaining<=300)document.getElementById("timer").classList.add("warning");
+ if(remaining<=0){showResult();alert("সময় শেষ! পরীক্ষা স্বয়ংক্রিয়ভাবে জমা হয়েছে।");}
+}
+interval=setInterval(tick,1000);
+document.getElementById("showAnswers").addEventListener("click",()=>{
+ const review=document.getElementById("answerReview");
+ if(document.getElementById("showAnswers").dataset.open==="true"){
+  review.style.display="none";
+  document.getElementById("showAnswers").textContent="সব সঠিক উত্তর দেখুন";
+  document.getElementById("showAnswers").dataset.open="false";
+ }else{
+  if(!review.children.length)buildAnswerReview();
+  else review.style.display="block";
+  document.getElementById("showAnswers").textContent="উত্তরগুলো লুকান";
+  document.getElementById("showAnswers").dataset.open="true";
+ }
+});
+document.getElementById("submit").addEventListener("click",()=>{
+ const unanswered=60-new Set([...form.querySelectorAll('input:checked')].map(x=>x.name)).size;
+ if(confirm(`তুমি ${unanswered}টি প্রশ্নের উত্তর দাওনি। পরীক্ষা জমা দেবে?`))showResult();
+});
+document.getElementById("reset").addEventListener("click",()=>{
+ if(confirm("সব উত্তর মুছে নতুন করে পরীক্ষা শুরু করবে?"))location.reload();
+});
+</script>
+</body>
+</html>৫"],1],
 ["OIC-এর সদর দপ্তর কোথায়?",["রিয়াদ","জেদ্দা","দুবাই","দোহা"],1],
 ["নোবেল পুরস্কার প্রবর্তন করেন কে?",["আলবার্ট আইনস্টাইন","আলফ্রেড নোবেল","আইজ্যাক নিউটন","গ্যালিলিও"],1],
 ["পৃথিবীর দীর্ঘতম পর্বতমালা কোনটি?",["হিমালয়","আল্পস","আন্দিজ","রকি"],2],
